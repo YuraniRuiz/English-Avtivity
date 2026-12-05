@@ -127,6 +127,8 @@ h1 span { color: var(--gold); }
 .memory-card .reveal { display: block; margin-top: 12px; color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: .12em; }
 .prompt-panel, .story-panel, .feedback-panel, .writing-panel { margin-top: 19px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.035); animation: appear .25s ease both; }
 .prompt-panel h3, .story-panel h3 { margin-bottom: 8px; font-family: "Playfair Display", Georgia, serif; font-size: 20px; line-height: 1.45; }
+.prompt-panel > .eyebrow { margin-bottom: 14px; }
+.card-question-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
 .translation { margin-bottom: 12px; color: var(--muted); font-size: 12px; }
 .vocab-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 13px 0 16px; }
 .vocab-chip { padding: 6px 9px; border: 1px solid rgba(243,201,107,.22); border-radius: 99px; color: #e5d7b6; font-size: 10px; }
@@ -140,6 +142,10 @@ textarea::placeholder, input::placeholder { color: #819088; }
 .colombia-panel { margin: 23px 0 16px; padding: 18px; border: 1px solid rgba(243,201,107,.23); border-radius: 9px; background: rgba(16,42,36,.55); }
 .england-panel { border-color: rgba(196,214,220,.25); background: rgba(255,255,255,.025); }
 .deiner-panel { border-color: rgba(103,173,149,.32); background: rgba(36,84,66,.17); }
+.shared-questions { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.shared-questions-heading { margin-bottom: 8px; }
+.shared-questions-heading .eyebrow { margin-bottom: 6px; }
+.shared-questions-heading h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 19px; }
 .colombia-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .colombia-heading .eyebrow { margin-bottom: 5px; font-size: 9px; }
 .colombia-heading h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 18px; }

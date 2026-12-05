@@ -2,7 +2,7 @@
 
 An English-learning game about childhood Christmas memories and holiday traditions.
 
-Challenge 1 includes four different mystery-card questions, plus separate question sets for Christmas in Colombia, Christmas in England, and the player's Christmas experience.
+Challenge 1 includes four mystery cards with three unique questions each, plus separate shared question sets for Christmas in Colombia, Christmas in England, and the player's Christmas experience. The shared sets appear once and are not repeated inside each mystery card.
 
 ## Run locally
 

@@ -7,10 +7,50 @@
   const STORE_NAME = "game-progress";
   const RECORD_ID = "current";
   const cards = [
-    { title: "THE BEST CHRISTMAS GIFT", icon: "🎁", description: "A surprise you still remember.", question: "What was the best Christmas gift you received when you were a child?", support: "Think of a gift you received during your childhood.", vocabulary: ["a gift = something you give or receive", "I received = I got", "when I was a child = during my childhood"] },
-    { title: "FAMILY TRADITIONS", icon: "🕯️", description: "A special thing your family did.", question: "What did your family usually do at Christmas?", support: "Describe something your family often did at Christmas.", vocabulary: ["usually = often or normally", "we visited = we went to see someone", "we celebrated = we had a special event"] },
-    { title: "CHRISTMAS FOOD", icon: "🍪", description: "A delicious holiday favorite.", question: "What food did you eat at Christmas when you were a child?", support: "Name a food you ate at Christmas as a child.", vocabulary: ["food = something people eat", "we ate = we had as food", "my favorite = the one I liked best"] },
-    { title: "A SPECIAL MEMORY", icon: "⭐", description: "A moment that made you smile.", question: "What was your most unforgettable Christmas memory?", support: "Tell about a Christmas memory you will always remember.", vocabulary: ["I remember = I can think of it again", "unforgettable = impossible to forget", "I felt = I experienced an emotion"] }
+    {
+      title: "THE BEST CHRISTMAS GIFT",
+      icon: "🎁",
+      description: "A surprise you still remember.",
+      questions: [
+        { question: "What was the best Christmas gift you received when you were a child?", support: "Think of a gift you received during your childhood." },
+        { question: "Who gave you this gift?", support: "Name the person who gave it to you." },
+        { question: "How did you feel when you opened it?", support: "Describe your feelings at that moment." }
+      ],
+      vocabulary: ["a gift = something you give or receive", "I received = I got", "when I was a child = during my childhood"]
+    },
+    {
+      title: "FAMILY TRADITIONS",
+      icon: "🕯️",
+      description: "A special thing your family did.",
+      questions: [
+        { question: "What did your family usually do at Christmas?", support: "Describe something your family often did at Christmas." },
+        { question: "Which family tradition did you enjoy the most?", support: "Choose the tradition you liked best." },
+        { question: "What did your family do together before Christmas dinner?", support: "Think of an activity you shared before the meal." }
+      ],
+      vocabulary: ["usually = often or normally", "we visited = we went to see someone", "we celebrated = we had a special event"]
+    },
+    {
+      title: "CHRISTMAS FOOD",
+      icon: "🍪",
+      description: "A delicious holiday favorite.",
+      questions: [
+        { question: "What food did you eat at Christmas when you were a child?", support: "Name a food you ate at Christmas as a child." },
+        { question: "Who prepared the Christmas food in your family?", support: "Name the person who made the meal." },
+        { question: "What did you like most about that food?", support: "Describe what made the food special for you." }
+      ],
+      vocabulary: ["food = something people eat", "we ate = we had as food", "my favorite = the one I liked best"]
+    },
+    {
+      title: "A SPECIAL MEMORY",
+      icon: "⭐",
+      description: "A moment that made you smile.",
+      questions: [
+        { question: "What was your most unforgettable Christmas memory?", support: "Tell about a Christmas memory you will always remember." },
+        { question: "Where were you during this special Christmas?", support: "Name the place where this memory happened." },
+        { question: "What made this Christmas unforgettable?", support: "Describe what made this memory stand out." }
+      ],
+      vocabulary: ["I remember = I can think of it again", "unforgettable = impossible to forget", "I felt = I experienced an emotion"]
+    }
   ];
 
   const colombiaQuestions = [
@@ -62,7 +102,7 @@
   };
 
   const help = [
-    { task: "Think of a Christmas memory from your childhood and describe it in your own words. Then answer each question about Christmas traditions in Colombia and England once.", words: "gift = something you give or receive · family = the people close to you · celebrate = mark a special event · Christmas cracker = a festive paper tube with a small surprise · paper crown = a folded paper hat · pantomime = a lively family theatre show · mistletoe = a plant linked to a kissing tradition · carol = a traditional festive song · Christmas card = a greeting card sent at Christmas", grammar: "Use the simple past for finished memories: received, visited, ate, felt. Use the simple present for traditions: In England, people pull... Some families watch... Traditions can vary between families.", example: "Some families in England pull Christmas crackers at dinner. People may sing Christmas carols.", frame: "In England, some people ______ at Christmas. They may also ______." },
+    { task: "Answer the unique questions on your selected card, then complete each separate Christmas question set once.", words: "gift = something you give or receive · family = the people close to you · celebrate = mark a special event · Christmas cracker = a festive paper tube with a small surprise · paper crown = a folded paper hat · pantomime = a lively family theatre show · mistletoe = a plant linked to a kissing tradition · carol = a traditional festive song · Christmas card = a greeting card sent at Christmas", grammar: "Use the simple past for finished memories: received, visited, ate, felt. Use the simple present for traditions: In England, people pull... Some families watch... Traditions can vary between families.", example: "Some families in England pull Christmas crackers at dinner. People may sing Christmas carols.", frame: "In England, some people ______ at Christmas. They may also ______." },
     { task: "Complete the five sentence beginnings with your own ideas. Your sentences can be short.", words: "used to = did something regularly in the past · usually = often · favorite = the one you like best · one year = in a particular year · because = gives a reason", grammar: "After “When I was a child,” use “used to + base verb” for a past habit. Use the simple past for finished actions: visited, ate, played.", example: "When I was a child, I used to visit my aunt.", frame: "When I was a child, I used to ______ with ______." },
     { task: "Read each clue and choose the Christmas word it describes.", words: "wrapped = covered in paper · colorful = having many colors · decorated = made more attractive · sweet = sugary", grammar: "The clues use the simple present to describe things: “I am…”, “I have…”, “I live…”. Look for the key details in each clue.", example: "It is wrapped in paper. You open it. It is a present.", frame: "I think it is ______ because the clue says ______." },
     { task: "Read the story and look for the answer in the text. You do not need to understand every word.", words: "visited = went to see someone · together = with one another · felt = experienced an emotion · excited = very happy and interested", grammar: "Stories often use the simple past. Look for verbs such as visited, made, sang, and felt; the answers are in the story.", example: "Question: What did they make? Answer: They made gingerbread cookies.", frame: "The story says they ______. So, the answer is ______." },
@@ -303,7 +343,7 @@
         <small>${card.description}</small>
         <span class="reveal">${state.selectedCard === index ? "CHALLENGE REVEALED ✓" : "CHOOSE THIS CARD →"}</span>
       </button>`).join("");
-    const colombiaActivity = chosen ? `
+    const colombiaActivity = `
       <section class="colombia-panel" aria-labelledby="colombia-title">
         <div class="colombia-heading">
           <div><p class="eyebrow">EXTRA CONVERSATION PRACTICE</p><h3 id="colombia-title">CHRISTMAS IN COLOMBIA <span>— YEISON</span></h3></div>
@@ -317,8 +357,8 @@
             <input id="colombia-answer-${index}" type="text" data-colombia-answer="${index}" placeholder="Write your answer in English..." value="${escapeHTML(state.answers[`colombia-${index}`] || "")}">
           </li>`).join("")}</ol>
         <p class="example-note">Helpful words: <strong>December 7th · Colombian custard · cheese fritters · my family · we visit · we celebrate</strong>. Every family has its own traditions.</p>
-      </section>` : "";
-    const englandActivity = chosen ? `
+      </section>`;
+    const englandActivity = `
       <section class="colombia-panel england-panel" aria-labelledby="england-title">
         <div class="colombia-heading">
           <div><p class="eyebrow">DISCOVER ANOTHER TRADITION</p><h3 id="england-title">CHRISTMAS IN ENGLAND</h3></div>
@@ -332,8 +372,8 @@
             <input id="england-answer-${index}" type="text" data-england-answer="${index}" placeholder="Write your answer in English..." value="${escapeHTML(state.answers[`england-${index}`] || "")}">
           </li>`).join("")}</ol>
         <p class="example-note">Helpful words: <strong>cracker · paper crown · joke · pantomime · mistletoe · carol · Christmas card</strong></p>
-      </section>` : "";
-    const deinerActivity = chosen ? `
+      </section>`;
+    const deinerActivity = `
       <section class="colombia-panel deiner-panel" aria-labelledby="deiner-title">
         <div class="colombia-heading">
           <div><p class="eyebrow">YOUR CHRISTMAS EXPERIENCE</p><h3 id="deiner-title">QUESTIONS (DEINER)</h3></div>
@@ -347,33 +387,47 @@
             <input id="deiner-answer-${index}" type="text" data-deiner-answer="${index}" placeholder="Write your answer in English..." value="${escapeHTML(state.answers[`deiner-${index}`] || "")}">
           </li>`).join("")}</ol>
         <p class="example-note">Helpful words: <strong>in my city · with my family · we prepare · we spend · popular food</strong></p>
-      </section>` : "";
+      </section>`;
     const prompt = chosen ? `
       <div class="prompt-panel">
-        <h3>${escapeHTML(chosen.question)}</h3>
-        <p class="translation"><strong>In other words:</strong> ${escapeHTML(chosen.support)}</p>
+        <p class="eyebrow">${escapeHTML(chosen.title)} · YOUR QUESTIONS</p>
+        <ol class="card-question-list">${chosen.questions.map((item, index) => `
+          <li>
+            <label class="field-label" for="card-answer-${index}">${index + 1}. ${escapeHTML(item.question)}</label>
+            <p class="translation"><strong>In other words:</strong> ${escapeHTML(item.support)}</p>
+            <input id="card-answer-${index}" type="text" data-card-answer="${index}" placeholder="Write your answer in English..." value="${escapeHTML(state.answers[`card-${state.selectedCard}-${index}`] || (index === 0 ? state.answers.memory || "" : ""))}">
+          </li>`).join("")}</ol>
         <div class="vocab-list">${chosen.vocabulary.map((word) => `<span class="vocab-chip">${escapeHTML(word)}</span>`).join("")}</div>
-        <label class="field-label" for="memory-answer">Your answer in English</label>
-        <div class="answer-row">
-          <textarea id="memory-answer" placeholder="Write one or two sentences about your memory...">${escapeHTML(state.answers.memory || "")}</textarea>
-        </div>
-        ${colombiaActivity}${englandActivity}${deinerActivity}
-        <button class="button button-gold" type="button" data-action="submit-memory">SAVE MY ANSWERS</button>
-        <div id="memory-feedback">${state.answers.memorySubmitted ? '<div class="feedback-panel success-panel"><strong>Beautiful memory!</strong> You shared your story and earned a star.</div>' : ""}</div>
       </div>` : "";
 
-    content.innerHTML = `${header(0, "MYSTERY CHRISTMAS CARDS", "Choose a card to discover a memory question. There is no wrong memory—just tell your story.") }
+    content.innerHTML = `${header(0, "MYSTERY CHRISTMAS CARDS", "Choose one card. Each card has its own three-question set. The extra Christmas question sets below are shared and appear only once.") }
       <div class="section-heading"><p>Which Christmas memory will you unlock?</p>${helpButton()}</div>
-      <div class="card-grid">${cardMarkup}</div>${prompt}`;
+      <div class="card-grid">${cardMarkup}</div>${prompt}
+      <section class="shared-questions" aria-labelledby="shared-questions-title">
+        <div class="shared-questions-heading">
+          <div><p class="eyebrow">EXTRA QUESTION SETS — SHARED ONCE</p><h3 id="shared-questions-title">MORE CHRISTMAS QUESTIONS</h3></div>
+        </div>
+        ${colombiaActivity}${englandActivity}${deinerActivity}
+        ${chosen ? `<button class="button button-gold" type="button" data-action="submit-memory">SAVE MY ANSWERS</button>
+        <div id="memory-feedback">${state.answers.memorySubmitted ? '<div class="feedback-panel success-panel"><strong>Beautiful memory!</strong> You shared your story and earned a star.</div>' : ""}</div>` : '<p class="example-note">Choose a mystery card above to unlock its unique memory question and save your answers.</p>'}
+      </section>`;
     content.querySelectorAll("[data-card]").forEach((button) => {
       button.addEventListener("click", () => {
+        if (state.selectedCard !== null && state.answers.memory) {
+          state.answers[`card-${state.selectedCard}-0`] = state.answers.memory;
+        }
         state.selectedCard = Number(button.dataset.card);
+        state.answers.memory = state.answers[`card-${state.selectedCard}-0`] || "";
         saveState();
         renderStage();
       });
     });
-    const textarea = $("#memory-answer");
-    if (textarea) textarea.addEventListener("input", () => { state.answers.memory = textarea.value; saveState(); });
+    content.querySelectorAll("[data-card-answer]").forEach((input) => input.addEventListener("input", () => {
+      const questionIndex = Number(input.dataset.cardAnswer);
+      state.answers[`card-${state.selectedCard}-${questionIndex}`] = input.value;
+      if (questionIndex === 0) state.answers.memory = input.value;
+      saveState();
+    }));
     content.querySelectorAll("[data-colombia-answer]").forEach((input) => input.addEventListener("input", () => {
       state.answers[`colombia-${input.dataset.colombiaAnswer}`] = input.value;
       saveState();
@@ -391,10 +445,15 @@
   }
 
   function submitMemory() {
-    const answer = ($("#memory-answer").value || "").trim();
-    if (!answer) {
-      announce("Choose a card, then write a little about your memory.");
-      $("#memory-answer").focus();
+    if (state.selectedCard === null) {
+      announce("Choose one mystery card before saving your answers.");
+      return;
+    }
+    const cardAnswers = cards[state.selectedCard].questions.map((_, index) => ($("#card-answer-" + index).value || "").trim());
+    const missingCardAnswer = cardAnswers.findIndex((value) => !value);
+    if (missingCardAnswer !== -1) {
+      announce(`Answer question ${missingCardAnswer + 1} on “${cards[state.selectedCard].title}” to complete this challenge.`);
+      $("#card-answer-" + missingCardAnswer).focus();
       return;
     }
     const countryAnswers = colombiaQuestions.map((_, index) => ($("#colombia-answer-" + index).value || "").trim());
@@ -418,7 +477,8 @@
       $("#deiner-answer-" + missingDeinerAnswer).focus();
       return;
     }
-    state.answers.memory = answer;
+    cardAnswers.forEach((value, index) => { state.answers[`card-${state.selectedCard}-${index}`] = value; });
+    state.answers.memory = cardAnswers[0];
     countryAnswers.forEach((value, index) => { state.answers[`colombia-${index}`] = value; });
     englandAnswers.forEach((value, index) => { state.answers[`england-${index}`] = value; });
     deinerAnswers.forEach((value, index) => { state.answers[`deiner-${index}`] = value; });
