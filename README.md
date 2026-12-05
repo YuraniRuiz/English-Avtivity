@@ -2,11 +2,11 @@
 
 An English-learning game about childhood Christmas memories and holiday traditions.
 
-Challenge 1 includes four mystery cards with three unique questions each, plus separate shared question sets for Christmas in Colombia, Christmas in England, and the player's Christmas experience. The shared sets appear once and are not repeated inside each mystery card.
+Challenge 1 includes four mystery cards with three unique questions each, plus separate question sets for Christmas in Colombia, Christmas in England, and the player's Christmas experience. Answers are saved per question, and the four mystery cards have individual completion states. Challenges 2–5 remain part of the game.
 
 ## Run locally
 
-Open `index.html` in a modern browser. For the most reliable IndexedDB support, run a local web server from this folder:
+Open `index.html` in a modern browser, or run a local web server from this folder:
 
 ```powershell
 py -m http.server 8000
@@ -14,11 +14,11 @@ py -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-## Local answers database
+## Local answers storage
 
-The game stores its progress in the browser's IndexedDB database named `christmas-time-machine`, in the `game-progress` object store. Existing progress from the previous local-storage version is migrated automatically when the game first opens.
+The game stores progress in the browser's `localStorage` under the key `christmas-time-machine-v2`. Each saved answer includes its set name, question ID and text, response, answer date, and completion state. Progress is saved automatically while typing and when the save button is used. A reset control asks for confirmation before clearing saved answers.
 
-Answers stay in the current browser on the current device. They are not uploaded to GitHub and are not synchronized between devices. Clearing browser data can remove them.
+On first use, progress from the previous `christmas-time-machine-v1` local-storage key or the older IndexedDB database is migrated when available. Answers stay in the current browser on the current device. They are not uploaded to GitHub and are not synchronized between devices. Clearing browser data can remove them.
 
 ## Publish with GitHub Pages
 

@@ -1,6 +1,7 @@
 (() => {
   "use strict";
 
+  const STORAGE_KEY = "christmas-time-machine-v2";
   const LEGACY_STORAGE_KEY = "christmas-time-machine-v1";
   const DATABASE_NAME = "christmas-time-machine";
   const DATABASE_VERSION = 1;
@@ -8,81 +9,125 @@
   const RECORD_ID = "current";
   const cards = [
     {
+      id: "best-christmas-gift",
       title: "THE BEST CHRISTMAS GIFT",
       icon: "🎁",
       description: "A surprise you still remember.",
       questions: [
-        { question: "What was the best Christmas gift you received when you were a child?", support: "Think of a gift you received during your childhood." },
-        { question: "Who gave you this gift?", support: "Name the person who gave it to you." },
-        { question: "How did you feel when you opened it?", support: "Describe your feelings at that moment." }
+        { id: "gift-present", question: "What was the best Christmas present you received as a child?", support: "Piensa en el mejor regalo que recibiste durante tu infancia.", vocabulary: ["present = regalo", "received = recibí"], structure: "The best present I received was ______." },
+        { id: "gift-giver", question: "Who gave you that special present?", support: "Nombra a la persona que te dio ese regalo especial.", vocabulary: ["gave = dio", "special = especial"], structure: "My ______ gave it to me." },
+        { id: "gift-feeling", question: "How did you feel when you opened it?", support: "Describe cómo te sentiste al abrirlo.", vocabulary: ["opened = abrí", "excited = emocionado/a"], structure: "I felt ______ when I opened it." }
       ],
-      vocabulary: ["a gift = something you give or receive", "I received = I got", "when I was a child = during my childhood"]
     },
     {
+      id: "family-traditions",
       title: "FAMILY TRADITIONS",
       icon: "🕯️",
       description: "A special thing your family did.",
       questions: [
-        { question: "What did your family usually do at Christmas?", support: "Describe something your family often did at Christmas." },
-        { question: "Which family tradition did you enjoy the most?", support: "Choose the tradition you liked best." },
-        { question: "What did your family do together before Christmas dinner?", support: "Think of an activity you shared before the meal." }
+        { id: "tradition-family", question: "What Christmas tradition did your family have when you were younger?", support: "Describe una tradición navideña que tenía tu familia cuando eras más joven.", vocabulary: ["tradition = tradición", "when you were younger = cuando eras más joven"], structure: "My family used to ______ at Christmas." },
+        { id: "tradition-organizer", question: "Who usually organized the Christmas celebration?", support: "Nombra a la persona que normalmente organizaba la celebración.", vocabulary: ["usually = normalmente", "organized = organizó"], structure: "______ usually organized the celebration." },
+        { id: "tradition-forever", question: "Is there a family tradition you would like to keep forever?", support: "Piensa en una tradición familiar que quieras conservar para siempre.", vocabulary: ["would like to = quisiera", "keep = conservar", "forever = para siempre"], structure: "I would like to keep ______ because ______." }
       ],
-      vocabulary: ["usually = often or normally", "we visited = we went to see someone", "we celebrated = we had a special event"]
     },
     {
+      id: "christmas-food",
       title: "CHRISTMAS FOOD",
       icon: "🍪",
       description: "A delicious holiday favorite.",
       questions: [
-        { question: "What food did you eat at Christmas when you were a child?", support: "Name a food you ate at Christmas as a child." },
-        { question: "Who prepared the Christmas food in your family?", support: "Name the person who made the meal." },
-        { question: "What did you like most about that food?", support: "Describe what made the food special for you." }
+        { id: "food-childhood", question: "What food did you eat at Christmas when you were a child?", support: "Nombra una comida que comieras en Navidad cuando eras niño/a.", vocabulary: ["food = comida", "we ate = comimos"], structure: "When I was a child, we ate ______." },
+        { id: "food-prepared", question: "Who prepared the Christmas food in your family?", support: "Nombra a la persona que preparó la comida.", vocabulary: ["prepared = preparó", "in my family = en mi familia"], structure: "______ prepared the Christmas food." },
+        { id: "food-favorite", question: "What did you like most about that food?", support: "Describe qué hizo especial esa comida para ti.", vocabulary: ["liked most = más me gustó", "favorite = favorito/a"], structure: "I liked ______ most because ______." }
       ],
-      vocabulary: ["food = something people eat", "we ate = we had as food", "my favorite = the one I liked best"]
     },
     {
+      id: "special-memory",
       title: "A SPECIAL MEMORY",
       icon: "⭐",
       description: "A moment that made you smile.",
       questions: [
-        { question: "What was your most unforgettable Christmas memory?", support: "Tell about a Christmas memory you will always remember." },
-        { question: "Where were you during this special Christmas?", support: "Name the place where this memory happened." },
-        { question: "What made this Christmas unforgettable?", support: "Describe what made this memory stand out." }
+        { id: "memory-happiest", question: "What is your happiest Christmas memory?", support: "Cuenta cuál es tu recuerdo navideño más feliz.", vocabulary: ["happiest = más feliz", "memory = recuerdo"], structure: "My happiest Christmas memory is when ______." },
+        { id: "memory-special", question: "What made that Christmas so special?", support: "Describe qué hizo tan especial esa Navidad.", vocabulary: ["made = hizo", "special = especial"], structure: "It was special because ______." },
+        { id: "memory-relive", question: "If you could relive one Christmas moment, what would it be?", support: "Imagina que pudieras volver a vivir un momento navideño. ¿Cuál sería?", vocabulary: ["relive = volver a vivir", "moment = momento"], structure: "I would relive the moment when ______." }
       ],
-      vocabulary: ["I remember = I can think of it again", "unforgettable = impossible to forget", "I felt = I experienced an emotion"]
     }
   ];
 
-  const colombiaQuestions = [
-    { question: "When does Christmas start in your country?", support: "Think about the date or event that marks the beginning of Christmas." },
-    { question: "What is the typical food at Christmas?", support: "Name a food that is often eaten at Christmas in your country." },
-    { question: "Where do you celebrate Christmas?", support: "Describe the place where you celebrate." },
-    { question: "What happens after the Christmas celebration?", support: "Describe what your family does after the celebration." },
-    { question: "Who do you celebrate Christmas with?", support: "Name the people you celebrate with." }
+  const extraQuestionSets = [
+    {
+      id: "christmas-in-colombia",
+      title: "CHRISTMAS IN COLOMBIA",
+      name: "YEISON",
+      icon: "🇨🇴",
+      description: "Share the traditions people celebrate in Colombia.",
+      instruction: "Answer the five questions in English. You can write a short sentence for each one.",
+      usefulWords: ["December 7th", "Colombian natilla", "Buñuelos", "My family", "We visit", "We celebrate"],
+      nextLabel: "DISCOVER ANOTHER TRADITION",
+      questions: [
+        { id: "colombia-start", question: "When does Christmas begin in your country?", support: "Piensa en la fecha o el evento que marca el comienzo de la Navidad.", vocabulary: ["begin = empezar", "December 7th"], structure: "Christmas begins on ______." },
+        { id: "colombia-food", question: "What is the traditional Christmas food?", support: "Nombra un alimento que suele comerse en Navidad en tu país.", vocabulary: ["traditional = tradicional", "natilla = a Colombian Christmas custard"], structure: "A traditional Christmas food is ______." },
+        { id: "colombia-place", question: "Where do you celebrate Christmas?", support: "Describe el lugar donde celebras.", vocabulary: ["at home = en casa", "with relatives = con familiares"], structure: "I celebrate Christmas ______." },
+        { id: "colombia-after", question: "What happens after the Christmas celebration?", support: "Describe lo que hace tu familia después de la celebración.", vocabulary: ["after = después", "celebration = celebración"], structure: "After the celebration, my family ______." },
+        { id: "colombia-with", question: "Who do you celebrate Christmas with?", support: "Nombra a las personas con las que celebras.", vocabulary: ["with = con", "relatives = familiares"], structure: "I celebrate Christmas with ______." }
+      ]
+    },
+    {
+      id: "christmas-in-england",
+      title: "CHRISTMAS IN ENGLAND",
+      name: "",
+      icon: "🏴",
+      description: "Learn about some Christmas customs in England.",
+      instruction: "Answer the questions in English.",
+      usefulWords: ["Christmas cracker", "Paper crown", "Joke", "Pantomime", "Mistletoe", "Christmas carol", "Christmas card"],
+      nextLabel: "CONTINUE TO THE NEXT SET",
+      questions: [
+        { id: "england-cracker", question: "What do people pull at Christmas dinner to find a paper crown and a joke?", support: "Este objeto festivo puede contener una corona de papel y un chiste.", vocabulary: ["pull = tirar de", "paper crown = corona de papel", "joke = chiste"], structure: "People pull a ______." },
+        { id: "england-pantomime", question: "What do many families watch in a theatre during the Christmas season, with songs, comedy and audience participation?", support: "Piensa en un espectáculo teatral festivo para familias.", vocabulary: ["theatre = teatro", "audience = público", "pantomime = pantomima"], structure: "Many families watch a ______." },
+        { id: "england-mistletoe", question: "What plant is traditionally hung in a doorway and associated with a Christmas kiss?", support: "Es una planta vinculada a una tradición de besos navideños.", vocabulary: ["plant = planta", "doorway = entrada", "mistletoe = muérdago"], structure: "People hang ______ in a doorway." },
+        { id: "england-songs", question: "What type of songs do people sing about Christmas traditions or stories?", support: "Son canciones festivas que suelen cantarse en Navidad.", vocabulary: ["type = tipo", "songs = canciones", "carols = villancicos"], structure: "People sing Christmas ______." },
+        { id: "england-greetings", question: "What do people send to friends and family with Christmas greetings?", support: "Es un saludo navideño escrito que se puede enviar por correo.", vocabulary: ["send = enviar", "greeting = saludo", "Christmas card = tarjeta navideña"], structure: "People send a ______." }
+      ]
+    },
+    {
+      id: "your-christmas-experience",
+      title: "YOUR CHRISTMAS EXPERIENCE",
+      name: "",
+      icon: "⭐",
+      description: "Tell us what Christmas is like for you.",
+      instruction: "Answer each question in English. You can write a short sentence for each one.",
+      usefulWords: ["In my city", "With my family", "We prepare", "We spend", "Popular food"],
+      nextLabel: "BACK TO EXTRA QUESTION SETS",
+      questions: [
+        { id: "experience-city", question: "What is Christmas like in your city?", support: "Describe las vistas, los sonidos y el ambiente de tu ciudad.", vocabulary: ["city = ciudad", "lights = luces", "atmosphere = ambiente"], structure: "Christmas in my city is ______." },
+        { id: "experience-family", question: "What do you do with your family at Christmas?", support: "Cuenta las actividades que compartes con tu familia.", vocabulary: ["together = juntos", "we visit = visitamos"], structure: "At Christmas, my family and I ______." },
+        { id: "experience-dinner", question: "How do you prepare Christmas dinner?", support: "Describe cómo planificas o preparas la cena navideña.", vocabulary: ["prepare = preparar", "dinner = cena"], structure: "We prepare dinner by ______." },
+        { id: "experience-place", question: "Where do you spend Christmas?", support: "Nombra el lugar donde pasas Navidad.", vocabulary: ["spend = pasar", "at home = en casa"], structure: "I spend Christmas ______." },
+        { id: "experience-food", question: "What is the most popular Christmas food in your city?", support: "Nombra una comida navideña popular en tu ciudad.", vocabulary: ["popular = popular", "food = comida"], structure: "The most popular Christmas food is ______." }
+      ]
+    }
   ];
 
-  const englandQuestions = [
-    { question: "What do people pull at Christmas dinner to find a paper crown and a joke?", support: "This festive item can contain a paper crown and a joke." },
-    { question: "What do many families watch at a theatre during the Christmas season, with songs, comedy, and audience participation?", support: "Think of a lively festive theatre show for families." },
-    { question: "Which plant is traditionally hung in a doorway and associated with a Christmas kiss?", support: "This is a plant linked to a Christmas kissing tradition." },
-    { question: "What kind of song do people sing about Christmas traditions or stories?", support: "These festive songs are often sung by groups at Christmas." },
-    { question: "What do people send to friends and relatives with a Christmas greeting?", support: "This is a written holiday greeting that can be sent by post." }
-  ];
-
-  const deinerQuestions = [
-    { question: "What is Christmas like in your city?", support: "Describe the sights, sounds, and atmosphere in your city." },
-    { question: "What do you do with your family at Christmas?", support: "Tell about activities you share with your family." },
-    { question: "How do you prepare Christmas dinner?", support: "Describe how you plan or make the Christmas meal." },
-    { question: "Where do you spend Christmas?", support: "Name the place where you spend Christmas." },
-    { question: "What is the food most commonly consumed at Christmas in your city?", support: "Name a popular Christmas food in your city." }
-  ];
+  function validateQuestionCatalog() {
+    const ids = new Set();
+    const questions = new Set();
+    allQuestionSets().forEach((set) => {
+      set.questions.forEach((question) => {
+        const normalizedQuestion = question.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+        if (ids.has(question.id)) throw new Error(`Duplicate question ID: ${question.id}`);
+        if (questions.has(normalizedQuestion)) throw new Error(`Duplicate question: ${question.question}`);
+        ids.add(question.id);
+        questions.add(normalizedQuestion);
+      });
+    });
+  }
 
   const storyPrompts = [
-    { start: "When I was a child, I used to", example: "When I was a child, I used to play with my cousins." },
-    { start: "Every Christmas, my family", example: "Every Christmas, my family visited my grandparents." },
-    { start: "My favorite Christmas food was", example: "My favorite Christmas food was gingerbread." },
-    { start: "I remember that one year", example: "I remember that one year we saw snow." },
-    { start: "I always felt happy because", example: "I always felt happy because my family was together." }
+    { id: "story-childhood-habit", question: "When I was a child, I used to ______.", start: "When I was a child, I used to", example: "When I was a child, I used to play with my cousins." },
+    { id: "story-family-tradition", question: "Every Christmas, my family ______.", start: "Every Christmas, my family", example: "Every Christmas, my family visited my grandparents." },
+    { id: "story-favorite-food", question: "My favorite Christmas food was ______.", start: "My favorite Christmas food was", example: "My favorite Christmas food was gingerbread." },
+    { id: "story-special-year", question: "I remember that one year ______.", start: "I remember that one year", example: "I remember that one year we saw snow." },
+    { id: "story-happy-feeling", question: "I always felt happy because ______.", start: "I always felt happy because", example: "I always felt happy because my family was together." }
   ];
 
   const riddles = [
@@ -113,7 +158,13 @@
     started: false,
     stage: 0,
     selectedCard: null,
+    challengeOneView: "cards",
+    selectedSetId: null,
+    questionIndex: 0,
+    reviewingSet: false,
     answers: {},
+    questionAnswers: {},
+    completedSets: [],
     riddleAnswers: {},
     detectiveAnswers: {},
     completed: []
@@ -126,8 +177,6 @@
   const toast = $("#toast");
   let toastTimer;
   let gameDatabase = null;
-  let localStorageFallback = false;
-  let saveQueue = Promise.resolve();
   let saveErrorReported = false;
 
   function escapeHTML(value) {
@@ -144,37 +193,18 @@
   }
 
   function saveState() {
-    const snapshot = JSON.parse(JSON.stringify(state));
-    if (gameDatabase) {
-      $("#save-note").textContent = "Saving your answers to this browser...";
-      saveQueue = saveQueue.then(() => writeDatabaseRecord(gameDatabase, snapshot)).then(() => {
-        saveErrorReported = false;
-        $("#save-note").textContent = "Your answers are saved in this browser's local database.";
-      }).catch((error) => {
-        $("#save-note").textContent = "Could not save to the local database. Keep this browser open and try again.";
-        if (!saveErrorReported) {
-          announce("Your answers could not be saved to the local database.");
-          console.error("Could not save game progress to IndexedDB:", error);
-          saveErrorReported = true;
-        }
-      });
-      return;
-    }
-
-    if (localStorageFallback) {
-      try {
-        localStorage.setItem(LEGACY_STORAGE_KEY, JSON.stringify(snapshot));
-        $("#save-note").textContent = "Saved in browser fallback storage. IndexedDB is unavailable.";
-      } catch (error) {
-        $("#save-note").textContent = "Your browser could not save this adventure. Keep this tab open to continue.";
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      $("#save-note").textContent = "Your progress is saved in this browser.";
+      saveErrorReported = false;
+    } catch (error) {
+      $("#save-note").textContent = "Your browser could not save this progress.";
+      if (!saveErrorReported) {
         announce("Progress could not be saved in this browser.");
         console.error("Could not save game progress to local storage:", error);
+        saveErrorReported = true;
       }
-      return;
     }
-
-    $("#save-note").textContent = "The local database is not ready. Your latest changes may not be saved.";
-    announce("The local database is not ready. Please wait a moment and try again.");
   }
 
   function openGameDatabase() {
@@ -206,29 +236,94 @@
     });
   }
 
-  function writeDatabaseRecord(database, snapshot) {
-    return new Promise((resolve, reject) => {
-      const transaction = database.transaction(STORE_NAME, "readwrite");
-      transaction.objectStore(STORE_NAME).put({
-        id: RECORD_ID,
-        state: snapshot,
-        updatedAt: new Date().toISOString()
-      });
-      transaction.oncomplete = () => resolve();
-      transaction.onerror = () => reject(transaction.error || new Error("Could not write saved progress."));
-      transaction.onabort = () => reject(transaction.error || new Error("Saving progress was aborted."));
-    });
-  }
-
   function restoreState(parsed) {
     if (!parsed || typeof parsed !== "object") throw new Error("Saved game data is not an object.");
     state.started = Boolean(parsed.started);
     state.stage = Number.isInteger(parsed.stage) ? Math.min(5, Math.max(0, parsed.stage)) : 0;
-    state.selectedCard = Number.isInteger(parsed.selectedCard) && parsed.selectedCard >= 0 && parsed.selectedCard < cards.length ? parsed.selectedCard : null;
+    state.selectedCard = cards.some((card) => card.id === parsed.selectedCard)
+      ? parsed.selectedCard
+      : Number.isInteger(parsed.selectedCard) && cards[parsed.selectedCard] ? cards[parsed.selectedCard].id : null;
+    state.challengeOneView = ["cards", "card-questions", "extra-sets", "extra-questions"].includes(parsed.challengeOneView) ? parsed.challengeOneView : "cards";
+    state.selectedSetId = typeof parsed.selectedSetId === "string" ? parsed.selectedSetId : null;
+    state.questionIndex = Number.isInteger(parsed.questionIndex) && parsed.questionIndex >= 0 ? parsed.questionIndex : 0;
+    state.reviewingSet = Boolean(parsed.reviewingSet);
     state.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
+    state.questionAnswers = parsed.questionAnswers && typeof parsed.questionAnswers === "object" ? parsed.questionAnswers : {};
     state.riddleAnswers = parsed.riddleAnswers && typeof parsed.riddleAnswers === "object" ? parsed.riddleAnswers : {};
     state.detectiveAnswers = parsed.detectiveAnswers && typeof parsed.detectiveAnswers === "object" ? parsed.detectiveAnswers : {};
     state.completed = Array.isArray(parsed.completed) ? [...new Set(parsed.completed.filter((item) => Number.isInteger(item) && item >= 0 && item < 5))] : [];
+    migrateLegacyAnswers(parsed);
+    refreshQuestionSetProgress(false);
+  }
+
+  function allQuestionSets() {
+    return cards.concat(extraQuestionSets);
+  }
+
+  function isQuestionSetComplete(set) {
+    return set.questions.every((question) => {
+      const record = state.questionAnswers[question.id];
+      return Boolean(record && record.completed);
+    });
+  }
+
+  function refreshQuestionSetProgress(announceCompletion) {
+    const sets = allQuestionSets();
+    state.completedSets = sets.filter(isQuestionSetComplete).map((set) => set.id);
+    const allCardsComplete = cards.every(isQuestionSetComplete);
+    const wasComplete = state.completed.includes(0);
+    if (allCardsComplete && !wasComplete) {
+      state.completed.push(0);
+      state.completed.sort((a, b) => a - b);
+      if (announceCompletion) {
+        announce("Great job! You completed all four mystery cards and earned a star. / ¡Muy bien! Completaste las cuatro tarjetas misteriosas y ganaste una estrella.");
+      }
+    } else if (!allCardsComplete && wasComplete) {
+      state.completed = state.completed.filter((challenge) => challenge !== 0);
+    }
+  }
+
+  function migrateLegacyAnswers(parsed) {
+    const oldAnswers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
+
+    function migrate(set, question, answer, completed) {
+      if (state.questionAnswers[question.id] || typeof answer !== "string" || !answer.trim()) return;
+      state.questionAnswers[question.id] = {
+        setId: set.id,
+        setName: getSetName(set),
+        questionId: question.id,
+        question: question.question,
+        answer,
+        answeredAt: new Date().toISOString(),
+        completed: completed === undefined ? true : Boolean(completed)
+      };
+    }
+
+    cards.forEach((card, cardIndex) => {
+      card.questions.forEach((question, questionIndex) => {
+        const indexedAnswer = oldAnswers[`card-${cardIndex}-${questionIndex}`];
+        const selectedCard = typeof parsed.selectedCard === "number" ? parsed.selectedCard : cards.findIndex((item) => item.id === parsed.selectedCard);
+        const oldMemoryAnswer = questionIndex === 0 && selectedCard === cardIndex ? oldAnswers.memory : "";
+        migrate(card, question, indexedAnswer || oldMemoryAnswer);
+      });
+    });
+
+    const oldPrefixes = ["colombia", "england", "deiner"];
+    extraQuestionSets.forEach((set, setIndex) => {
+      const prefix = oldPrefixes[setIndex];
+      set.questions.forEach((question, questionIndex) => {
+        migrate(set, question, oldAnswers[`${prefix}-${questionIndex}`]);
+      });
+    });
+
+    const storySet = { id: "complete-christmas-story", title: "COMPLETE THE CHRISTMAS STORY" };
+    storyPrompts.forEach((prompt, index) => migrate(storySet, prompt, oldAnswers[`story-${index}`]));
+    if (typeof oldAnswers.finalStory === "string" && oldAnswers.finalStory.trim()) {
+      migrate({ id: "my-christmas-story", title: "MY CHRISTMAS STORY" }, {
+        id: "final-story",
+        question: "Write five sentences about your childhood Christmas memories."
+      }, oldAnswers.finalStory, oldAnswers.finalSubmitted);
+    }
   }
 
   function readLegacyState() {
@@ -244,34 +339,32 @@
 
   async function initializeStorage() {
     try {
-      gameDatabase = await openGameDatabase();
-      const saved = await readDatabaseRecord(gameDatabase);
+      validateQuestionCatalog();
+      const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        restoreState(saved);
+        restoreState(JSON.parse(saved));
       } else {
-        const legacy = readLegacyState();
-        if (legacy) {
-          restoreState(legacy);
-          await writeDatabaseRecord(gameDatabase, JSON.parse(JSON.stringify(state)));
-          localStorage.removeItem(LEGACY_STORAGE_KEY);
+        let legacy = readLegacyState();
+        if (!legacy && window.indexedDB) {
+          try {
+            gameDatabase = await openGameDatabase();
+            legacy = await readDatabaseRecord(gameDatabase);
+          } catch (error) {
+            announce("Could not import answers from the older browser database. New progress will still be saved here.");
+            console.error("Could not migrate progress from the previous local database:", error);
+          } finally {
+            if (gameDatabase) gameDatabase.close();
+            gameDatabase = null;
+          }
         }
+        if (legacy) restoreState(legacy);
       }
-      $("#save-note").textContent = "Your answers are saved in this browser's local database.";
+      saveState();
       showStart();
     } catch (error) {
-      gameDatabase = null;
-      localStorageFallback = true;
-      const legacy = readLegacyState();
-      if (legacy) {
-        try {
-          restoreState(legacy);
-        } catch (restoreError) {
-          console.error("Could not restore previous saved progress:", restoreError);
-        }
-      }
-      $("#save-note").textContent = "IndexedDB is unavailable. Progress will use browser fallback storage instead.";
-      announce("The local database is unavailable here. Using browser fallback storage.");
-      console.error("Could not initialize IndexedDB:", error);
+      $("#save-note").textContent = "Could not read saved progress. Your existing answers were not changed.";
+      announce("Could not read saved progress. Your existing answers were not changed.");
+      console.error("Could not initialize local storage:", error);
       showStart();
     }
   }
@@ -287,6 +380,8 @@
     $("#progress-fill").style.width = `${finished * 20}%`;
     $("#progress-bar").setAttribute("aria-valuenow", String(finished));
     $("#progress-label").textContent = state.stage === 5 ? "JOURNEY COMPLETE" : "YOUR JOURNEY";
+    if (state.stage < 5) $("#continue-button").disabled = !state.completed.includes(state.stage);
+    updateQuestionProgressUI();
   }
 
   function showStart() {
@@ -295,7 +390,14 @@
     $("#start-button").disabled = false;
     $("#resume-button").disabled = false;
     $("#resume-button").hidden = !state.started;
+    $("#reset-button").hidden = !hasSavedProgress();
     $("#start-button").textContent = state.started ? "START A NEW JOURNEY" : "START THE GAME";
+  }
+
+  function hasSavedProgress() {
+    return state.started || state.completed.length > 0
+      || Object.keys(state.questionAnswers).length > 0
+      || Object.keys(state.answers).length > 0;
   }
 
   function showGame() {
@@ -307,19 +409,43 @@
 
   function beginJourney(resume) {
     if (!resume) {
+      if (hasSavedProgress() && !window.confirm("Start a new journey and clear all saved answers? This cannot be undone. / ¿Empezar un nuevo viaje y borrar las respuestas guardadas? Esta acción no se puede deshacer.")) return;
+      clearJourneyState();
       state.started = true;
-      state.stage = 0;
-      state.selectedCard = null;
-      state.answers = {};
-      state.riddleAnswers = {};
-      state.detectiveAnswers = {};
-      state.completed = [];
-      saveState();
     } else {
       state.started = true;
-      saveState();
     }
+    saveState();
     showGame();
+  }
+
+  function clearJourneyState() {
+    state.started = false;
+    state.stage = 0;
+    state.selectedCard = null;
+    state.challengeOneView = "cards";
+    state.selectedSetId = null;
+    state.questionIndex = 0;
+    state.reviewingSet = false;
+    state.answers = {};
+    state.questionAnswers = {};
+    state.completedSets = [];
+    state.riddleAnswers = {};
+    state.detectiveAnswers = {};
+    state.completed = [];
+  }
+
+  function resetJourney() {
+    if (!window.confirm("Reset all saved answers and progress? This cannot be undone. / ¿Borrar todas las respuestas y el progreso guardados? Esta acción no se puede deshacer.")) return;
+    clearJourneyState();
+    try {
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
+    } catch (error) {
+      console.error("Could not remove legacy saved progress:", error);
+    }
+    saveState();
+    showStart();
+    updateProgress();
   }
 
   function header(index, title, intro) {
@@ -334,157 +460,268 @@
     return '<button class="help-link" type="button" data-action="help"><span aria-hidden="true">✦</span> HELP ME</button>';
   }
 
+  function getQuestionStats() {
+    const questions = allQuestionSets().flatMap((set) => set.questions);
+    const answered = questions.filter((question) => {
+      const record = state.questionAnswers[question.id];
+      return Boolean(record && record.completed);
+    }).length;
+    return { answered, total: questions.length, pending: questions.length - answered };
+  }
+
+  function progressPanel() {
+    const stats = getQuestionStats();
+    const percent = stats.total ? Math.round((stats.answered / stats.total) * 100) : 0;
+    const completedCards = cards.filter(isQuestionSetComplete).length;
+    return `<section class="challenge-question-progress" aria-label="Question progress">
+      <div class="challenge-question-progress-copy">
+        <strong id="card-progress-count">CARDS COMPLETED: ${completedCards} / ${cards.length}</strong>
+        <span id="question-progress-count">QUESTIONS ANSWERED: ${stats.answered} / ${stats.total} · PENDING: ${stats.pending}</span>
+        <b id="question-progress-percent">${percent}%</b>
+      </div>
+      <div class="question-progress-track" role="progressbar" aria-label="Overall question progress" aria-valuemin="0" aria-valuemax="${stats.total}" aria-valuenow="${stats.answered}" id="question-progress-bar"><span style="width:${percent}%"></span></div>
+    </section>`;
+  }
+
+  function updateQuestionProgressUI() {
+    const stats = getQuestionStats();
+    const percent = stats.total ? Math.round((stats.answered / stats.total) * 100) : 0;
+    const answeredElement = $("#question-progress-count");
+    const percentElement = $("#question-progress-percent");
+    const cardElement = $("#card-progress-count");
+    const progressBar = $("#question-progress-bar");
+    if (answeredElement) answeredElement.textContent = `QUESTIONS ANSWERED: ${stats.answered} / ${stats.total} · PENDING: ${stats.pending}`;
+    if (percentElement) percentElement.textContent = `${percent}%`;
+    if (cardElement) cardElement.textContent = `CARDS COMPLETED: ${cards.filter(isQuestionSetComplete).length} / ${cards.length}`;
+    if (progressBar) {
+      progressBar.setAttribute("aria-valuenow", String(stats.answered));
+      progressBar.querySelector("span").style.width = `${percent}%`;
+    }
+  }
+
+  function recordResponse(setId, setName, questionId, question, answer, completed) {
+    const response = String(answer || "");
+    state.questionAnswers[questionId] = {
+      setId,
+      setName,
+      questionId,
+      question,
+      answer: response,
+      answeredAt: response.trim() ? new Date().toISOString() : null,
+      completed: completed === undefined ? Boolean(response.trim()) : Boolean(completed)
+    };
+  }
+
+  function answerQuestion(set, question, value) {
+    recordResponse(set.id, getSetName(set), question.id, question.question, value);
+    refreshQuestionSetProgress(true);
+    saveState();
+    updateProgress();
+  }
+
+  function getSetName(set) {
+    return set.name ? `${set.title} — ${set.name}` : set.title;
+  }
+
+  function openQuestionSet(set, view) {
+    state.challengeOneView = view;
+    state.selectedCard = view === "card-questions" ? set.id : null;
+    state.selectedSetId = view === "extra-questions" ? set.id : null;
+    state.questionIndex = set.questions.findIndex((question) => {
+      const record = state.questionAnswers[question.id];
+      return !record || !record.completed;
+    });
+    if (state.questionIndex < 0) state.questionIndex = 0;
+    state.reviewingSet = false;
+    saveState();
+    renderStage();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function renderCards() {
-    const chosen = state.selectedCard === null ? null : cards[state.selectedCard];
     const cardMarkup = cards.map((card, index) => `
-      <button class="memory-card${state.selectedCard === index ? " selected" : ""}" type="button" data-card="${index}" aria-pressed="${state.selectedCard === index}">
+      <button class="memory-card${isQuestionSetComplete(card) ? " completed" : ""}${state.selectedCard === card.id ? " selected" : ""}" type="button" data-card="${escapeHTML(card.id)}" aria-pressed="${state.selectedCard === card.id}">
         <span class="card-art" aria-hidden="true">${card.icon}</span>
         <strong>${card.title}</strong>
         <small>${card.description}</small>
-        <span class="reveal">${state.selectedCard === index ? "CHALLENGE REVEALED ✓" : "CHOOSE THIS CARD →"}</span>
+        <span class="reveal">${isQuestionSetComplete(card) ? "COMPLETED ✓" : `${card.questions.filter((question) => state.questionAnswers[question.id] && state.questionAnswers[question.id].completed).length} / ${card.questions.length} QUESTIONS · CHOOSE →`}</span>
       </button>`).join("");
-    const colombiaActivity = `
-      <section class="colombia-panel" aria-labelledby="colombia-title">
-        <div class="colombia-heading">
-          <div><p class="eyebrow">EXTRA CONVERSATION PRACTICE</p><h3 id="colombia-title">CHRISTMAS IN COLOMBIA <span>— YEISON</span></h3></div>
-          <span class="colombia-flag" aria-label="Colombia">🇨🇴</span>
-        </div>
-        <p class="colombia-intro">Answer all five questions in English. You can write one short sentence for each.</p>
-        <ol class="colombia-questions">${colombiaQuestions.map((item, index) => `
-          <li>
-            <label class="field-label" for="colombia-answer-${index}">${index + 1}. ${escapeHTML(item.question)}</label>
-            <p class="translation"><strong>In other words:</strong> ${escapeHTML(item.support)}</p>
-            <input id="colombia-answer-${index}" type="text" data-colombia-answer="${index}" placeholder="Write your answer in English..." value="${escapeHTML(state.answers[`colombia-${index}`] || "")}">
-          </li>`).join("")}</ol>
-        <p class="example-note">Helpful words: <strong>December 7th · Colombian custard · cheese fritters · my family · we visit · we celebrate</strong>. Every family has its own traditions.</p>
-      </section>`;
-    const englandActivity = `
-      <section class="colombia-panel england-panel" aria-labelledby="england-title">
-        <div class="colombia-heading">
-          <div><p class="eyebrow">DISCOVER ANOTHER TRADITION</p><h3 id="england-title">CHRISTMAS IN ENGLAND</h3></div>
-          <span class="colombia-flag" aria-label="England">🏴</span>
-        </div>
-        <p class="colombia-intro">These are different questions about customs often seen in England. Traditions can vary between families.</p>
-        <ol class="colombia-questions">${englandQuestions.map((item, index) => `
-          <li>
-            <label class="field-label" for="england-answer-${index}">${index + 1}. ${escapeHTML(item.question)}</label>
-            <p class="translation"><strong>In other words:</strong> ${escapeHTML(item.support)}</p>
-            <input id="england-answer-${index}" type="text" data-england-answer="${index}" placeholder="Write your answer in English..." value="${escapeHTML(state.answers[`england-${index}`] || "")}">
-          </li>`).join("")}</ol>
-        <p class="example-note">Helpful words: <strong>cracker · paper crown · joke · pantomime · mistletoe · carol · Christmas card</strong></p>
-      </section>`;
-    const deinerActivity = `
-      <section class="colombia-panel deiner-panel" aria-labelledby="deiner-title">
-        <div class="colombia-heading">
-          <div><p class="eyebrow">YOUR CHRISTMAS EXPERIENCE</p><h3 id="deiner-title">QUESTIONS (DEINER)</h3></div>
-          <span class="colombia-flag" aria-hidden="true">✦</span>
-        </div>
-        <p class="colombia-intro">Answer each question in English. You can write one short sentence for each.</p>
-        <ol class="colombia-questions">${deinerQuestions.map((item, index) => `
-          <li>
-            <label class="field-label" for="deiner-answer-${index}">${index + 1}. ${escapeHTML(item.question)}</label>
-            <p class="translation"><strong>In other words:</strong> ${escapeHTML(item.support)}</p>
-            <input id="deiner-answer-${index}" type="text" data-deiner-answer="${index}" placeholder="Write your answer in English..." value="${escapeHTML(state.answers[`deiner-${index}`] || "")}">
-          </li>`).join("")}</ol>
-        <p class="example-note">Helpful words: <strong>in my city · with my family · we prepare · we spend · popular food</strong></p>
-      </section>`;
-    const prompt = chosen ? `
-      <div class="prompt-panel">
-        <p class="eyebrow">${escapeHTML(chosen.title)} · YOUR QUESTIONS</p>
-        <ol class="card-question-list">${chosen.questions.map((item, index) => `
-          <li>
-            <label class="field-label" for="card-answer-${index}">${index + 1}. ${escapeHTML(item.question)}</label>
-            <p class="translation"><strong>In other words:</strong> ${escapeHTML(item.support)}</p>
-            <input id="card-answer-${index}" type="text" data-card-answer="${index}" placeholder="Write your answer in English..." value="${escapeHTML(state.answers[`card-${state.selectedCard}-${index}`] || (index === 0 ? state.answers.memory || "" : ""))}">
-          </li>`).join("")}</ol>
-        <div class="vocab-list">${chosen.vocabulary.map((word) => `<span class="vocab-chip">${escapeHTML(word)}</span>`).join("")}</div>
-      </div>` : "";
+    const extraSetsMarkup = extraQuestionSets.map((set) => {
+      const complete = isQuestionSetComplete(set);
+      const answered = set.questions.filter((question) => state.questionAnswers[question.id] && state.questionAnswers[question.id].completed).length;
+      return `<button class="memory-card extra-set-card${complete ? " completed" : ""}" type="button" data-extra-set="${escapeHTML(set.id)}">
+        <span class="card-art" aria-hidden="true">${set.icon}</span><strong>${escapeHTML(set.title)}${set.name ? ` · ${escapeHTML(set.name)}` : ""}</strong>
+        <small>${escapeHTML(set.description)}</small><span class="reveal">${complete ? "COMPLETED ✓" : `${answered} / ${set.questions.length} QUESTIONS · OPEN SET →`}</span>
+      </button>`;
+    }).join("");
 
-    content.innerHTML = `${header(0, "MYSTERY CHRISTMAS CARDS", "Choose one card. Each card has its own three-question set. The extra Christmas question sets below are shared and appear only once.") }
+    content.innerHTML = `${header(0, "MYSTERY CHRISTMAS CARDS", "Choose a card to reveal its own three questions. Complete all four cards, then explore the three extra question sets.") }
+      ${progressPanel()}
       <div class="section-heading"><p>Which Christmas memory will you unlock?</p>${helpButton()}</div>
-      <div class="card-grid">${cardMarkup}</div>${prompt}
+      <div class="card-grid">${cardMarkup}</div>
       <section class="shared-questions" aria-labelledby="shared-questions-title">
         <div class="shared-questions-heading">
-          <div><p class="eyebrow">EXTRA QUESTION SETS — SHARED ONCE</p><h3 id="shared-questions-title">MORE CHRISTMAS QUESTIONS</h3></div>
+          <div><p class="eyebrow">PRÁCTICA EXTRA DE CONVERSACIÓN</p><h3 id="shared-questions-title">MÁS PREGUNTAS NAVIDEÑAS</h3></div>
         </div>
-        ${colombiaActivity}${englandActivity}${deinerActivity}
-        ${chosen ? `<button class="button button-gold" type="button" data-action="submit-memory">SAVE MY ANSWERS</button>
-        <div id="memory-feedback">${state.answers.memorySubmitted ? '<div class="feedback-panel success-panel"><strong>Beautiful memory!</strong> You shared your story and earned a star.</div>' : ""}</div>` : '<p class="example-note">Choose a mystery card above to unlock its unique memory question and save your answers.</p>'}
+        <div class="card-grid">${extraSetsMarkup}</div>
       </section>`;
-    content.querySelectorAll("[data-card]").forEach((button) => {
-      button.addEventListener("click", () => {
-        if (state.selectedCard !== null && state.answers.memory) {
-          state.answers[`card-${state.selectedCard}-0`] = state.answers.memory;
-        }
-        state.selectedCard = Number(button.dataset.card);
-        state.answers.memory = state.answers[`card-${state.selectedCard}-0`] || "";
-        saveState();
-        renderStage();
-      });
-    });
-    content.querySelectorAll("[data-card-answer]").forEach((input) => input.addEventListener("input", () => {
-      const questionIndex = Number(input.dataset.cardAnswer);
-      state.answers[`card-${state.selectedCard}-${questionIndex}`] = input.value;
-      if (questionIndex === 0) state.answers.memory = input.value;
-      saveState();
+    content.querySelectorAll("[data-card]").forEach((button) => button.addEventListener("click", () => {
+      const card = cards.find((item) => item.id === button.dataset.card);
+      if (card) openQuestionSet(card, "card-questions");
     }));
-    content.querySelectorAll("[data-colombia-answer]").forEach((input) => input.addEventListener("input", () => {
-      state.answers[`colombia-${input.dataset.colombiaAnswer}`] = input.value;
-      saveState();
+    content.querySelectorAll("[data-extra-set]").forEach((button) => button.addEventListener("click", () => {
+      const set = extraQuestionSets.find((item) => item.id === button.dataset.extraSet);
+      if (set) openQuestionSet(set, "extra-questions");
     }));
-    content.querySelectorAll("[data-england-answer]").forEach((input) => input.addEventListener("input", () => {
-      state.answers[`england-${input.dataset.englandAnswer}`] = input.value;
-      saveState();
-    }));
-    content.querySelectorAll("[data-deiner-answer]").forEach((input) => input.addEventListener("input", () => {
-      state.answers[`deiner-${input.dataset.deinerAnswer}`] = input.value;
-      saveState();
-    }));
-    const submit = content.querySelector('[data-action="submit-memory"]');
-    if (submit) submit.addEventListener("click", submitMemory);
   }
 
-  function submitMemory() {
-    if (state.selectedCard === null) {
-      announce("Choose one mystery card before saving your answers.");
+  function renderExtraSets() {
+    state.challengeOneView = "cards";
+    renderCards();
+  }
+
+  function renderSetCompletion(set, view) {
+    const setIndex = extraQuestionSets.findIndex((item) => item.id === set.id);
+    const isExtraSet = view === "extra-questions";
+    const nextSet = isExtraSet && setIndex >= 0 ? extraQuestionSets[setIndex + 1] : null;
+    content.innerHTML = `${header(0, `${set.icon} ${escapeHTML(set.title)}`, "Your answers are saved. You can review them or continue your Christmas journey.") }
+      <section class="set-complete-panel">
+        <div class="final-crown" aria-hidden="true">✧</div>
+        <p class="eyebrow">SET COMPLETE · ${set.questions.length} / ${set.questions.length} QUESTIONS</p>
+        <h3>Great job! You completed this question set.</h3>
+        <p class="completion-spanish">¡Muy bien! Completaste este conjunto de preguntas.</p>
+        <div class="writing-actions">
+          <button class="button button-outline" type="button" data-action="review-set">REVIEW MY ANSWERS</button>
+          ${nextSet ? `<button class="button button-gold" type="button" data-action="next-set">${escapeHTML(set.nextLabel)} <span aria-hidden="true">→</span></button>` : ""}
+          <button class="button button-outline" type="button" data-action="back-challenges">${isExtraSet && !nextSet ? escapeHTML(set.nextLabel) : "BACK TO CHALLENGES"}</button>
+        </div>
+      </section>${progressPanel()}`;
+    content.querySelector('[data-action="review-set"]').addEventListener("click", () => {
+      state.reviewingSet = true;
+      state.questionIndex = 0;
+      saveState();
+      renderStage();
+    });
+    const nextButton = content.querySelector('[data-action="next-set"]');
+    if (nextButton) nextButton.addEventListener("click", () => openQuestionSet(nextSet, "extra-questions"));
+    content.querySelector('[data-action="back-challenges"]').addEventListener("click", returnToChallenges);
+  }
+
+  function renderQuestionSet(set, view) {
+    if (isQuestionSetComplete(set) && !state.reviewingSet) {
+      renderSetCompletion(set, view);
       return;
     }
-    const cardAnswers = cards[state.selectedCard].questions.map((_, index) => ($("#card-answer-" + index).value || "").trim());
-    const missingCardAnswer = cardAnswers.findIndex((value) => !value);
-    if (missingCardAnswer !== -1) {
-      announce(`Answer question ${missingCardAnswer + 1} on “${cards[state.selectedCard].title}” to complete this challenge.`);
-      $("#card-answer-" + missingCardAnswer).focus();
-      return;
-    }
-    const countryAnswers = colombiaQuestions.map((_, index) => ($("#colombia-answer-" + index).value || "").trim());
-    const missingAnswer = countryAnswers.findIndex((value) => !value);
-    if (missingAnswer !== -1) {
-      announce(`Answer question ${missingAnswer + 1} in “Christmas in Colombia” to complete this challenge.`);
-      $("#colombia-answer-" + missingAnswer).focus();
-      return;
-    }
-    const englandAnswers = englandQuestions.map((_, index) => ($("#england-answer-" + index).value || "").trim());
-    const missingEnglandAnswer = englandAnswers.findIndex((value) => !value);
-    if (missingEnglandAnswer !== -1) {
-      announce(`Answer question ${missingEnglandAnswer + 1} in “Christmas in England” to complete this challenge.`);
-      $("#england-answer-" + missingEnglandAnswer).focus();
-      return;
-    }
-    const deinerAnswers = deinerQuestions.map((_, index) => ($("#deiner-answer-" + index).value || "").trim());
-    const missingDeinerAnswer = deinerAnswers.findIndex((value) => !value);
-    if (missingDeinerAnswer !== -1) {
-      announce(`Answer question ${missingDeinerAnswer + 1} in “Questions (Deiner)” to complete this challenge.`);
-      $("#deiner-answer-" + missingDeinerAnswer).focus();
-      return;
-    }
-    cardAnswers.forEach((value, index) => { state.answers[`card-${state.selectedCard}-${index}`] = value; });
-    state.answers.memory = cardAnswers[0];
-    countryAnswers.forEach((value, index) => { state.answers[`colombia-${index}`] = value; });
-    englandAnswers.forEach((value, index) => { state.answers[`england-${index}`] = value; });
-    deinerAnswers.forEach((value, index) => { state.answers[`deiner-${index}`] = value; });
-    state.answers.memorySubmitted = true;
-    completeChallenge(0, "Your memory and Christmas stories are part of the adventure!");
+    const questionIndex = Math.min(state.questionIndex, set.questions.length - 1);
+    const question = set.questions[questionIndex];
+    const record = state.questionAnswers[question.id];
+    const currentAnswer = record ? record.answer : "";
+    const setType = view === "card-questions" ? "MYSTERY CARD" : "EXTRA QUESTION SET";
+    const extraSupport = view === "extra-questions" ? `<section class="extra-set-support">
+      <p><strong>INSTRUCTIONS</strong> ${escapeHTML(set.instruction)}</p>
+      <div><strong>USEFUL WORDS</strong><div class="vocab-list">${set.usefulWords.map((word) => `<span class="vocab-chip">${escapeHTML(word)}</span>`).join("")}</div></div>
+    </section>` : "";
+    content.innerHTML = `${header(0, `${set.icon} ${escapeHTML(set.title)}`, set.description) }
+      ${extraSupport}
+      <div class="question-set-top">
+        <p class="eyebrow">${setType} · QUESTION ${questionIndex + 1} OF ${set.questions.length}</p>
+        <span>${set.questions.filter((item) => state.questionAnswers[item.id] && state.questionAnswers[item.id].completed).length} / ${set.questions.length} ANSWERED</span>
+        ${helpButton()}
+      </div>
+      <article class="question-screen">
+        <h3>${escapeHTML(question.question)}</h3>
+        <p class="translation"><strong>En otras palabras:</strong> ${escapeHTML(question.support)}</p>
+        <label class="field-label" for="active-question-answer">Your answer in English</label>
+        <textarea id="active-question-answer" rows="4" placeholder="Write your answer here...">${escapeHTML(currentAnswer)}</textarea>
+        <div class="question-help-grid">
+          <div><span class="field-label">Helpful vocabulary</span><div class="vocab-list">${question.vocabulary.map((word) => `<span class="vocab-chip">${escapeHTML(word)}</span>`).join("")}</div></div>
+          <p class="example-note"><strong>Try this structure:</strong><br>${escapeHTML(question.structure)}</p>
+        </div>
+        <div class="question-feedback" id="question-feedback" aria-live="polite"></div>
+      </article>
+      <div class="question-navigation">
+        <button class="button button-outline" type="button" data-action="previous-question"${questionIndex === 0 ? " disabled" : ""}>PREVIOUS QUESTION</button>
+        <button class="button button-quiet" type="button" data-action="save-answer">SAVE ANSWER</button>
+        <button class="button button-gold" type="button" data-action="next-question">NEXT QUESTION <span aria-hidden="true">→</span></button>
+      </div>
+      <button class="text-button back-challenges" type="button" data-action="back-challenges">← BACK TO CHALLENGES</button>
+      ${progressPanel()}`;
+
+    const answerInput = $("#active-question-answer");
+    answerInput.addEventListener("input", () => answerQuestion(set, question, answerInput.value));
+    content.querySelector('[data-action="save-answer"]').addEventListener("click", () => {
+      if (!answerInput.value.trim()) {
+        announce("Write an answer before saving. / Escribe una respuesta antes de guardar.");
+        answerInput.focus();
+        return;
+      }
+      answerQuestion(set, question, answerInput.value);
+      if (isQuestionSetComplete(set)) {
+        state.reviewingSet = false;
+        renderStage();
+      } else {
+        $("#question-feedback").innerHTML = '<div class="feedback-panel success-panel"><strong>Answer saved.</strong> Respuesta guardada.</div>';
+      }
+    });
+    content.querySelector('[data-action="previous-question"]').addEventListener("click", () => {
+      answerQuestion(set, question, answerInput.value);
+      state.questionIndex = Math.max(0, questionIndex - 1);
+      state.reviewingSet = true;
+      saveState();
+      renderStage();
+    });
+    content.querySelector('[data-action="next-question"]').addEventListener("click", () => {
+      answerQuestion(set, question, answerInput.value);
+      if (!answerInput.value.trim()) {
+        announce("Write an answer before moving on. / Escribe una respuesta antes de continuar.");
+        answerInput.focus();
+        return;
+      }
+      if (questionIndex < set.questions.length - 1) {
+        state.questionIndex = questionIndex + 1;
+        state.reviewingSet = true;
+        saveState();
+        renderStage();
+      } else if (isQuestionSetComplete(set)) {
+        state.reviewingSet = false;
+        renderStage();
+      } else {
+        const nextMissing = set.questions.findIndex((item) => {
+          const itemRecord = state.questionAnswers[item.id];
+          return !itemRecord || !itemRecord.completed;
+        });
+        announce("Answer every question in this set before finishing. / Responde todas las preguntas antes de terminar.");
+        state.questionIndex = Math.max(0, nextMissing);
+        saveState();
+        renderStage();
+      }
+    });
+    content.querySelector('[data-action="back-challenges"]').addEventListener("click", returnToChallenges);
+    updateQuestionProgressUI();
+  }
+
+  function returnToChallenges() {
+    state.challengeOneView = "cards";
+    state.selectedSetId = null;
+    state.reviewingSet = false;
+    state.questionIndex = 0;
+    saveState();
     renderStage();
+  }
+
+  function renderChallengeOne() {
+    if (state.challengeOneView === "card-questions") {
+      const card = cards.find((item) => item.id === state.selectedCard);
+      if (card) return renderQuestionSet(card, "card-questions");
+      state.challengeOneView = "cards";
+    }
+    if (state.challengeOneView === "extra-questions") {
+      const set = extraQuestionSets.find((item) => item.id === state.selectedSetId);
+      if (set) return renderQuestionSet(set, "extra-questions");
+      state.challengeOneView = "cards";
+    }
+    if (state.challengeOneView === "extra-sets") return renderExtraSets();
+    renderCards();
   }
 
   function renderStory() {
@@ -501,7 +738,9 @@
         <div id="story-feedback">${state.answers.storySubmitted ? '<div class="feedback-panel success-panel"><strong>Lovely storytelling!</strong> You completed all five sentence beginnings.</div>' : ""}</div>
       </div>`;
     content.querySelectorAll("[data-story-answer]").forEach((input) => input.addEventListener("input", () => {
-      state.answers[`story-${input.dataset.storyAnswer}`] = input.value;
+      const index = Number(input.dataset.storyAnswer);
+      state.answers[`story-${index}`] = input.value;
+      recordResponse("complete-christmas-story", "COMPLETE THE CHRISTMAS STORY", storyPrompts[index].id, storyPrompts[index].question, input.value);
       saveState();
     }));
     content.querySelector('[data-action="submit-story"]').addEventListener("click", submitStory);
@@ -548,6 +787,7 @@
       const index = Number(button.dataset.riddle);
       const choice = button.dataset.option;
       state.riddleAnswers[index] = choice;
+      recordResponse("guess-what", "GUESS WHAT?", `riddle-${index + 1}`, riddles[index].clue, choice, choice === riddles[index].answer);
       if (choice === riddles[index].answer && riddles.every((riddle, riddleIndex) => (riddleIndex === index ? choice : state.riddleAnswers[riddleIndex]) === riddle.answer)) {
         completeChallenge(2, "You solved every Christmas riddle!");
       } else {
@@ -579,6 +819,7 @@
     content.querySelectorAll("[data-detective]").forEach((button) => button.addEventListener("click", () => {
       const index = Number(button.dataset.detective);
       state.detectiveAnswers[index] = button.dataset.option;
+      recordResponse("christmas-memory-detective", "CHRISTMAS MEMORY DETECTIVE", `detective-${index + 1}`, detective.questions[index].prompt, button.dataset.option, button.dataset.option === detective.questions[index].answer);
       const allCorrect = detective.questions.every((question, questionIndex) => (questionIndex === index ? button.dataset.option : state.detectiveAnswers[questionIndex]) === question.answer);
       if (allCorrect) completeChallenge(3, "You solved the Christmas memory mystery!");
       else saveState();
@@ -638,7 +879,7 @@
     $("#continue-button").disabled = !state.completed.includes(state.stage);
     $("#back-button").disabled = state.stage === 0;
     $("#footer-hint").textContent = state.completed.includes(state.stage) ? "Lovely work! Continue when you are ready." : "Take your time. Every memory matters.";
-    if (state.stage === 0) renderCards();
+    if (state.stage === 0) renderChallengeOne();
     else if (state.stage === 1) renderStory();
     else if (state.stage === 2) renderRiddles();
     else if (state.stage === 3) renderDetective();
@@ -671,6 +912,7 @@
       </div>`;
     $("#final-story").addEventListener("input", (event) => {
       state.answers.finalStory = event.target.value;
+      recordResponse("my-christmas-story", "MY CHRISTMAS STORY", "final-story", "Write five sentences about your childhood Christmas memories.", event.target.value, Boolean(state.answers.finalSubmitted));
       saveState();
     });
     content.querySelector('[data-action="check-writing"]').addEventListener("click", checkWriting);
@@ -711,6 +953,7 @@
     }
     state.answers.finalStory = story;
     state.answers.finalSubmitted = true;
+    recordResponse("my-christmas-story", "MY CHRISTMAS STORY", "final-story", "Write five sentences about your childhood Christmas memories.", story, true);
     completeChallenge(4, "What a wonderful Christmas story!");
     state.stage = 5;
     saveState();
@@ -751,6 +994,7 @@
   });
   $("#start-button").addEventListener("click", () => beginJourney(false));
   $("#resume-button").addEventListener("click", () => beginJourney(true));
+  $("#reset-button").addEventListener("click", resetJourney);
   $("#menu-button").addEventListener("click", () => {
     saveState();
     showStart();
