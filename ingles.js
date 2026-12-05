@@ -97,13 +97,35 @@
       description: "Tell us what Christmas is like for you.",
       instruction: "Answer each question in English. You can write a short sentence for each one.",
       usefulWords: ["In my city", "With my family", "We prepare", "We spend", "Popular food"],
-      nextLabel: "BACK TO EXTRA QUESTION SETS",
+      nextLabel: "CONTINUE TO CHRISTMAS CONVERSATION",
       questions: [
         { id: "experience-city", question: "What is Christmas like in your city?", support: "Describe las vistas, los sonidos y el ambiente de tu ciudad.", vocabulary: ["city = ciudad", "lights = luces", "atmosphere = ambiente"], structure: "Christmas in my city is ______." },
         { id: "experience-family", question: "What do you do with your family at Christmas?", support: "Cuenta las actividades que compartes con tu familia.", vocabulary: ["together = juntos", "we visit = visitamos"], structure: "At Christmas, my family and I ______." },
         { id: "experience-dinner", question: "How do you prepare Christmas dinner?", support: "Describe cómo planificas o preparas la cena navideña.", vocabulary: ["prepare = preparar", "dinner = cena"], structure: "We prepare dinner by ______." },
         { id: "experience-place", question: "Where do you spend Christmas?", support: "Nombra el lugar donde pasas Navidad.", vocabulary: ["spend = pasar", "at home = en casa"], structure: "I spend Christmas ______." },
         { id: "experience-food", question: "What is the most popular Christmas food in your city?", support: "Nombra una comida navideña popular en tu ciudad.", vocabulary: ["popular = popular", "food = comida"], structure: "The most popular Christmas food is ______." }
+      ]
+    },
+    {
+      id: "christmas-conversation",
+      title: "CHRISTMAS CONVERSATION",
+      name: "",
+      icon: "🎄",
+      description: "Let's share our Christmas traditions and memories!",
+      instruction: "Answer the ten questions in English. You can write a short sentence for each one.",
+      usefulWords: ["Día de las Velitas", "Christmas music", "Christmas Day", "decorations", "Colombian traditions", "New Year", "Santa Claus"],
+      nextLabel: "BACK TO EXTRA QUESTION SETS",
+      questions: [
+        { id: "conversation-velitas", question: "What is “dia de las velitas”? What do you do on that night ?", support: "Explica qué es el Día de las Velitas y qué haces esa noche.", vocabulary: ["candles = velitas", "that night = esa noche", "celebrate = celebrar"], structure: "On Día de las Velitas, my family and I ______." },
+        { id: "conversation-music", question: "What music do you listen to at Christmas ?", support: "Nombra la música que escuchas durante la Navidad.", vocabulary: ["music = música", "listen to = escuchar", "Christmas songs = canciones navideñas"], structure: "At Christmas, I listen to ______." },
+        { id: "conversation-uk", question: "Do you know anything about Christmas in the UK? What do you know about it ?", support: "Comparte algo que sepas sobre la Navidad en el Reino Unido.", vocabulary: ["the UK = el Reino Unido", "tradition = tradición", "I know = sé"], structure: "I know that people in the UK ______." },
+        { id: "conversation-food", question: "What do you eat on Christmas Day? Or what is your favourite food eaten at Christmas time?", support: "Nombra lo que comes el día de Navidad o tu comida navideña favorita.", vocabulary: ["Christmas Day = día de Navidad", "favourite food = comida favorita", "we eat = comemos"], structure: "On Christmas Day, I eat ______. My favourite food is ______." },
+        { id: "conversation-decorations", question: "When do people usually start decorating their houses?", support: "Di cuándo suelen empezar las personas a decorar sus casas.", vocabulary: ["usually = normalmente", "start = empezar", "decorate = decorar"], structure: "People usually start decorating their houses in ______." },
+        { id: "conversation-regions", question: "Do the different regions/“departamentos” of Colombia celebrate Christmas differently? Or is it the same everywhere ?", support: "Compara las celebraciones navideñas entre regiones de Colombia.", vocabulary: ["regions = regiones", "differently = de manera diferente", "everywhere = en todas partes"], structure: "In different regions, people ______. It is / isn't the same everywhere." },
+        { id: "conversation-santa", question: "how do you say “Santa Claus” in Colombia ?", support: "Di cómo se llama Santa Claus en Colombia.", vocabulary: ["Santa Claus = Papá Noel", "we say = decimos", "in Colombia = en Colombia"], structure: "In Colombia, we say ______." },
+        { id: "conversation-new-year", question: "Can you tell us about Colombian New Years traditions? Do people do anything to be lucky in the new year ?", support: "Describe una tradición colombiana de Año Nuevo y algo que se haga para tener buena suerte.", vocabulary: ["New Year = Año Nuevo", "traditions = tradiciones", "good luck = buena suerte"], structure: "In Colombia, people ______ for good luck in the new year." },
+        { id: "conversation-date", question: "do you celebrate Christmas on the 24th or the 25th of December ? Which day to you eat your Christmas meal and open presents ?", support: "Explica qué día celebras y cuándo comen la cena navideña y abren los regalos.", vocabulary: ["the 24th = el 24", "the 25th = el 25", "open presents = abrir regalos"], structure: "We celebrate on ______. We eat and open presents on ______." },
+        { id: "conversation-best-part", question: "what’s the best part about Christmas for you?", support: "Cuenta qué es lo que más te gusta de la Navidad.", vocabulary: ["the best part = la mejor parte", "for me = para mí", "spend time = pasar tiempo"], structure: "The best part about Christmas for me is ______." }
       ]
     }
   ];
@@ -309,7 +331,7 @@
     });
 
     const oldPrefixes = ["colombia", "england", "deiner"];
-    extraQuestionSets.forEach((set, setIndex) => {
+    extraQuestionSets.slice(0, oldPrefixes.length).forEach((set, setIndex) => {
       const prefix = oldPrefixes[setIndex];
       set.questions.forEach((question, questionIndex) => {
         migrate(set, question, oldAnswers[`${prefix}-${questionIndex}`]);
@@ -555,7 +577,7 @@
       </button>`;
     }).join("");
 
-    content.innerHTML = `${header(0, "MYSTERY CHRISTMAS CARDS", "Choose a card to reveal its own three questions. Complete all four cards, then explore the three extra question sets.") }
+    content.innerHTML = `${header(0, "MYSTERY CHRISTMAS CARDS", "Choose a card to reveal its own three questions. Complete all four cards, then explore the four extra question sets.") }
       ${progressPanel()}
       <div class="section-heading"><p>Which Christmas memory will you unlock?</p>${helpButton()}</div>
       <div class="card-grid">${cardMarkup}</div>
