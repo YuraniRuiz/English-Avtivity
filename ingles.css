@@ -139,6 +139,7 @@ textarea::placeholder, input::placeholder { color: #819088; }
 .answer-row .button { flex: 0 0 auto; }
 .colombia-panel { margin: 23px 0 16px; padding: 18px; border: 1px solid rgba(243,201,107,.23); border-radius: 9px; background: rgba(16,42,36,.55); }
 .england-panel { border-color: rgba(196,214,220,.25); background: rgba(255,255,255,.025); }
+.deiner-panel { border-color: rgba(103,173,149,.32); background: rgba(36,84,66,.17); }
 .colombia-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .colombia-heading .eyebrow { margin-bottom: 5px; font-size: 9px; }
 .colombia-heading h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 18px; }

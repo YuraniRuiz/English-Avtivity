@@ -2,6 +2,8 @@
 
 An English-learning game about childhood Christmas memories and holiday traditions.
 
+Challenge 1 includes four different mystery-card questions, plus separate question sets for Christmas in Colombia, Christmas in England, and the player's Christmas experience.
+
 ## Run locally
 
 Open `index.html` in a modern browser. For the most reliable IndexedDB support, run a local web server from this folder:

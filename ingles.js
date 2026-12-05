@@ -29,6 +29,14 @@
     { question: "What do people send to friends and relatives with a Christmas greeting?", support: "This is a written holiday greeting that can be sent by post." }
   ];
 
+  const deinerQuestions = [
+    { question: "What is Christmas like in your city?", support: "Describe the sights, sounds, and atmosphere in your city." },
+    { question: "What do you do with your family at Christmas?", support: "Tell about activities you share with your family." },
+    { question: "How do you prepare Christmas dinner?", support: "Describe how you plan or make the Christmas meal." },
+    { question: "Where do you spend Christmas?", support: "Name the place where you spend Christmas." },
+    { question: "What is the food most commonly consumed at Christmas in your city?", support: "Name a popular Christmas food in your city." }
+  ];
+
   const storyPrompts = [
     { start: "When I was a child, I used to", example: "When I was a child, I used to play with my cousins." },
     { start: "Every Christmas, my family", example: "Every Christmas, my family visited my grandparents." },
@@ -325,6 +333,21 @@
           </li>`).join("")}</ol>
         <p class="example-note">Helpful words: <strong>cracker · paper crown · joke · pantomime · mistletoe · carol · Christmas card</strong></p>
       </section>` : "";
+    const deinerActivity = chosen ? `
+      <section class="colombia-panel deiner-panel" aria-labelledby="deiner-title">
+        <div class="colombia-heading">
+          <div><p class="eyebrow">YOUR CHRISTMAS EXPERIENCE</p><h3 id="deiner-title">QUESTIONS (DEINER)</h3></div>
+          <span class="colombia-flag" aria-hidden="true">✦</span>
+        </div>
+        <p class="colombia-intro">Answer each question in English. You can write one short sentence for each.</p>
+        <ol class="colombia-questions">${deinerQuestions.map((item, index) => `
+          <li>
+            <label class="field-label" for="deiner-answer-${index}">${index + 1}. ${escapeHTML(item.question)}</label>
+            <p class="translation"><strong>In other words:</strong> ${escapeHTML(item.support)}</p>
+            <input id="deiner-answer-${index}" type="text" data-deiner-answer="${index}" placeholder="Write your answer in English..." value="${escapeHTML(state.answers[`deiner-${index}`] || "")}">
+          </li>`).join("")}</ol>
+        <p class="example-note">Helpful words: <strong>in my city · with my family · we prepare · we spend · popular food</strong></p>
+      </section>` : "";
     const prompt = chosen ? `
       <div class="prompt-panel">
         <h3>${escapeHTML(chosen.question)}</h3>
@@ -334,7 +357,7 @@
         <div class="answer-row">
           <textarea id="memory-answer" placeholder="Write one or two sentences about your memory...">${escapeHTML(state.answers.memory || "")}</textarea>
         </div>
-        ${colombiaActivity}${englandActivity}
+        ${colombiaActivity}${englandActivity}${deinerActivity}
         <button class="button button-gold" type="button" data-action="submit-memory">SAVE MY ANSWERS</button>
         <div id="memory-feedback">${state.answers.memorySubmitted ? '<div class="feedback-panel success-panel"><strong>Beautiful memory!</strong> You shared your story and earned a star.</div>' : ""}</div>
       </div>` : "";
@@ -357,6 +380,10 @@
     }));
     content.querySelectorAll("[data-england-answer]").forEach((input) => input.addEventListener("input", () => {
       state.answers[`england-${input.dataset.englandAnswer}`] = input.value;
+      saveState();
+    }));
+    content.querySelectorAll("[data-deiner-answer]").forEach((input) => input.addEventListener("input", () => {
+      state.answers[`deiner-${input.dataset.deinerAnswer}`] = input.value;
       saveState();
     }));
     const submit = content.querySelector('[data-action="submit-memory"]');
@@ -384,11 +411,19 @@
       $("#england-answer-" + missingEnglandAnswer).focus();
       return;
     }
+    const deinerAnswers = deinerQuestions.map((_, index) => ($("#deiner-answer-" + index).value || "").trim());
+    const missingDeinerAnswer = deinerAnswers.findIndex((value) => !value);
+    if (missingDeinerAnswer !== -1) {
+      announce(`Answer question ${missingDeinerAnswer + 1} in “Questions (Deiner)” to complete this challenge.`);
+      $("#deiner-answer-" + missingDeinerAnswer).focus();
+      return;
+    }
     state.answers.memory = answer;
     countryAnswers.forEach((value, index) => { state.answers[`colombia-${index}`] = value; });
     englandAnswers.forEach((value, index) => { state.answers[`england-${index}`] = value; });
+    deinerAnswers.forEach((value, index) => { state.answers[`deiner-${index}`] = value; });
     state.answers.memorySubmitted = true;
-    completeChallenge(0, "Your memory and country stories are part of the adventure!");
+    completeChallenge(0, "Your memory and Christmas stories are part of the adventure!");
     renderStage();
   }
 
