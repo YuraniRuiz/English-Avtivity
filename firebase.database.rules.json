@@ -1,0 +1,39 @@
+{
+  "rules": {
+    "christmasConversationRooms": {
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() === auth.uid) || (data.exists() && data.child('hostUid').val() === auth.uid && !newData.exists()))",
+        ".validate": "newData.hasChildren(['hostUid','currentQuestion','slots','participants','createdAt']) && newData.child('hostUid').val() === auth.uid && newData.child('currentQuestion').val() === 1 && newData.child('slots').numChildren() <= 8 && newData.child('participants').numChildren() <= 8",
+        "hostUid": {
+          ".validate": "newData.val() === auth.uid"
+        },
+        "currentQuestion": {
+          ".write": "auth != null && root.child('christmasConversationRooms').child($roomId).child('hostUid').val() === auth.uid",
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 11"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "slots": {
+          "$slot": {
+            ".write": "auth != null && $slot.matches(/^(1|2|3|4|5|6|7|8)$/) && ((!data.exists() && newData.val() === auth.uid) || (data.val() === auth.uid && !newData.exists()))",
+            ".validate": "newData.val() === auth.uid"
+          }
+        },
+        "participants": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && ((!data.exists() && newData.child('slot').isString() && root.child('christmasConversationRooms').child($roomId).child('slots').child(newData.child('slot').val()).val() === auth.uid) || (data.exists() && !newData.exists()))",
+            ".validate": "newData.hasChildren(['name','joinedAt','slot']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 40 && newData.child('joinedAt').isNumber() && newData.child('slot').isString() && newData.child('slot').val().matches(/^(1|2|3|4|5|6|7|8)$/)"
+          }
+        },
+        "answers": {
+          "$questionNumber": {
+            ".write": "auth != null && root.child('christmasConversationRooms').child($roomId).child('hostUid').val() === auth.uid",
+            ".validate": "newData.hasChildren(['roomId','questionId','questionNumber','question','answer','completed','updatedAt']) && newData.child('roomId').val() === $roomId && newData.child('questionId').isString() && newData.child('questionNumber').isNumber() && newData.child('questionNumber').val() >= 1 && newData.child('questionNumber').val() <= 10 && newData.child('question').isString() && newData.child('answer').isString() && newData.child('answer').val().length <= 4000 && newData.child('completed').val() === true && newData.child('updatedAt').isNumber()"
+          }
+        }
+      }
+    }
+  }
+}
